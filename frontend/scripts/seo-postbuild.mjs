@@ -255,7 +255,7 @@ if (!existsSync(TEMPLATE_PATH)) {
   writeFileSync(TEMPLATE_PATH, withHead(template, routes[0]));
 
   for (const route of routes.slice(1)) {
-    const outputPath = join(DIST, route.path, "index.html");
+    const outputPath = join(DIST, `${route.path.slice(1)}.html`);
     mkdirSync(dirname(outputPath), { recursive: true });
     writeFileSync(outputPath, withHead(template, route));
   }
