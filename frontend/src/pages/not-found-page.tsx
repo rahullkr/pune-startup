@@ -2,8 +2,15 @@ import { ArrowRight, Compass } from "lucide-react";
 import { Link } from "react-router-dom";
 import { buttonVariants } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
+import { useSeo } from "@/lib/seo";
 
 export function NotFoundPage() {
+  useSeo({
+    title: "Page not found — Pune Startup Arena",
+    description: "This page isn't on the map. Head back to Pune Startup Arena to browse Pune startups and startup jobs.",
+    noindex: true,
+  });
+
   return (
     <section className="container-page py-20 sm:py-28">
       <EmptyState

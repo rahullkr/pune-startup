@@ -9,6 +9,7 @@ import { CompanyPreviewCard } from "@/features/companies/components/company-prev
 import { useCompanies } from "@/hooks/use-companies";
 import { useCompanyAreas } from "@/hooks/use-company-areas";
 import { useIndustries } from "@/hooks/use-industries";
+import { useSeo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 12;
@@ -33,6 +34,13 @@ function FilterChip({ label, onRemove }: { label: string; onRemove: () => void }
 
 export function StartupsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+
+  useSeo({
+    title: "Pune startup directory — Pune Startup Arena",
+    description:
+      "Browse Pune startups by industry, neighbourhood, and hiring status. Every company listing keeps its sources and verification status.",
+    path: "/startups",
+  });
 
   const keyword = searchParams.get("q")?.trim() ?? "";
   const industry = searchParams.get("industry") ?? "";

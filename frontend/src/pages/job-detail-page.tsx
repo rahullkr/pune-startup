@@ -28,6 +28,8 @@ import {
   formatSalary,
 } from "@/lib/format";
 import { initials } from "@/lib/initials";
+import { truncateDescription, useSeo } from "@/lib/seo";
+import { jobPostingJsonLd } from "@/lib/structured-data";
 
 const STALE_AFTER_DAYS = 30;
 
@@ -72,6 +74,20 @@ function DetailRow({ label, value }: { label: string; value: string | null | und
 export function JobDetailPage() {
   const { jobId } = useParams<{ jobId: string }>();
   const jobQuery = useJob(jobId);
+  const job = jobQuery.data;
+
+  useSeo({
+    title: job
+      ? `${job.title} at ${job.company?.name ?? "a Pune startup"} — Pune Startup Arena`
+      : "Startup job in Pune — Pune Startup Arena",
+    description: truncateDescription(
+      job?.description,
+      "See the role, skills, salary, and source link for this startup job in Pune.",
+    ),
+    path: jobId ? `/jobs/${jobId}` : "/jobs",
+    type: "article",
+    jsonLd: job ? jobPostingJsonLd(job) : null,
+  });
 
   if (!jobId) {
     return <ErrorState className="container-page my-16" title="Role not found" />;
@@ -109,8 +125,6 @@ export function JobDetailPage() {
       </section>
     );
   }
-
-  const job = jobQuery.data;
 
   if (!job) {
     return <ErrorState className="container-page my-16" title="Couldn't load this role" />;

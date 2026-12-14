@@ -10,6 +10,7 @@ import { useCompanyAreas } from "@/hooks/use-company-areas";
 import { useJobs } from "@/hooks/use-jobs";
 import { useSkills } from "@/hooks/use-skills";
 import { formatEnum } from "@/lib/format";
+import { useSeo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 12;
@@ -76,6 +77,13 @@ function experienceBandFilter(band: string): { fresher?: boolean; experienceYear
 
 export function JobsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+
+  useSeo({
+    title: "Startup jobs in Pune — Pune Startup Arena",
+    description:
+      "Find startup jobs in Pune with source links, salary ranges, experience levels, and fresher-friendly roles. Fresh listings from original job boards.",
+    path: "/jobs",
+  });
 
   const keyword = searchParams.get("q")?.trim() ?? "";
   const area = searchParams.get("area") ?? "";

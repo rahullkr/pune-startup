@@ -81,7 +81,7 @@ The same commands run in CI on pushes and pull requests to `main`.
 
 ## Free demo deployment
 
-The included `render.yaml` and `frontend/public/_redirects` target a no-card demo stack:
+The included `render.yaml` targets a no-card demo stack:
 
 | Layer | Service |
 | --- | --- |
@@ -126,8 +126,9 @@ Connect this repository and use these build settings:
 | Output directory | `dist` |
 | `NODE_VERSION` | `22` |
 | `VITE_API_BASE_URL` | `https://<render-api-host>/api/v1` |
+| `VITE_SITE_URL` | `https://<pages-host>` (or your custom domain) |
 
-The committed `_redirects` file rewrites deep links to `index.html` so React Router refreshes work.
+The frontend build prerenders route shells with per-page titles, descriptions, canonical URLs, Open Graph tags, and JSON-LD, then writes `robots.txt` and `sitemap.xml` into `dist`. Cloudflare Pages serves the prerendered shells for `/startups`, `/jobs`, and `/map` and falls back to the root SPA shell for deep links such as `/jobs/:id`. When `VITE_API_BASE_URL` (or `SEO_API_BASE_URL`) points at an absolute API URL, the sitemap also lists every job and startup page. Set `VITE_SITE_URL` when the site moves to a custom domain.
 
 ### 4. Verify
 

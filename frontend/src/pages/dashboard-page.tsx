@@ -39,6 +39,7 @@ import {
 import type { ApplicationStatus, ApplicationSummary } from "@/features/candidate/types";
 import { formatDate, formatEnum, formatRelativeDate } from "@/lib/format";
 import { initials } from "@/lib/initials";
+import { useSeo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const applicationStatuses: ApplicationStatus[] = [
@@ -303,6 +304,13 @@ function ApplicationRow({
 }
 
 export function DashboardPage() {
+  useSeo({
+    title: "Your dashboard — Pune Startup Arena",
+    description: "Your saved jobs, followed startups, and applications on Pune Startup Arena.",
+    path: "/dashboard",
+    noindex: true,
+  });
+
   const { candidate } = useAuth();
   const queryClient = useQueryClient();
   const [editingId, setEditingId] = useState<string | null>(null);

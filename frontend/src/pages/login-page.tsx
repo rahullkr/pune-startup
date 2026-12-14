@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { ApiError } from "@/api/client";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/auth-context";
+import { useSeo } from "@/lib/seo";
 
 function safeNext(value: string | null): string {
   if (value && value.startsWith("/") && !value.startsWith("//")) {
@@ -13,6 +14,14 @@ function safeNext(value: string | null): string {
 }
 
 export function LoginPage() {
+  useSeo({
+    title: "Log in — Pune Startup Arena",
+    description:
+      "Log in to Pune Startup Arena to save jobs, follow startups, and track applications.",
+    path: "/login",
+    noindex: true,
+  });
+
   const { candidate, login } = useAuth();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();

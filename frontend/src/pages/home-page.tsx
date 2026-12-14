@@ -16,6 +16,7 @@ import { EmptyState, ErrorState } from "@/components/ui/states";
 import { CompanyCardSkeleton } from "@/features/companies/components/company-card-skeleton";
 import { CompanyPreviewCard } from "@/features/companies/components/company-preview-card";
 import { useCompanies } from "@/hooks/use-companies";
+import { useSeo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const trustPoints = [
@@ -127,6 +128,10 @@ function HeroPanel() {
 
 export function HomePage() {
   const { data, isPending, isError, refetch } = useCompanies({ size: 3, sort: "newest" });
+
+  useSeo({
+    path: "/",
+  });
 
   return (
     <>

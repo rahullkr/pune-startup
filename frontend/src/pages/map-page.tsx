@@ -7,6 +7,7 @@ import { ErrorState } from "@/components/ui/states";
 import { CompanyMap, type CompanyMapHandle } from "@/features/map/components/company-map";
 import type { MapBounds } from "@/features/map/types";
 import { useMapMarkers } from "@/hooks/use-map-markers";
+import { useSeo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const INITIAL_BOUNDS: MapBounds = {
@@ -17,6 +18,13 @@ const INITIAL_BOUNDS: MapBounds = {
 };
 
 export function MapPage() {
+  useSeo({
+    title: "Pune startup map — Pune Startup Arena",
+    description:
+      "Explore verified startup offices across Pune on an interactive map, then open a startup's profile and its open roles.",
+    path: "/map",
+  });
+
   const [bounds, setBounds] = useState<MapBounds>(INITIAL_BOUNDS);
   const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(null);
   const mapRef = useRef<CompanyMapHandle>(null);

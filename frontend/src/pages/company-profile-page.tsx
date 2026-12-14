@@ -27,6 +27,8 @@ import {
   formatSalary,
 } from "@/lib/format";
 import { initials } from "@/lib/initials";
+import { truncateDescription, useSeo } from "@/lib/seo";
+import { organizationJsonLd } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 
 function ProfileSkeleton() {
@@ -60,6 +62,20 @@ export function CompanyProfilePage() {
   const { companyId } = useParams<{ companyId: string }>();
   const companyQuery = useCompany(companyId);
   const jobsQuery = useCompanyJobs(companyId, 6);
+  const company = companyQuery.data;
+
+  useSeo({
+    title: company
+      ? `${company.name} — ${company.industryName ?? "Pune startup"} in Pune — Pune Startup Arena`
+      : "Pune startup profile — Pune Startup Arena",
+    description: truncateDescription(
+      company?.description,
+      `Profile of ${company?.name ?? "a Pune startup"}, including office locations in Pune and open roles.`,
+    ),
+    path: companyId ? `/startups/${companyId}` : "/startups",
+    type: "profile",
+    jsonLd: company ? organizationJsonLd(company) : null,
+  });
 
   if (!companyId) {
     return <ErrorState className="container-page my-16" title="Startup not found" />;
@@ -98,8 +114,6 @@ export function CompanyProfilePage() {
       </section>
     );
   }
-
-  const company = companyQuery.data;
 
   if (!company) {
     return <ErrorState className="container-page my-16" title="Couldn't load this startup" />;
